@@ -12,8 +12,10 @@ namespace CourseRegistrationApi.Dtos
         
         [Required(ErrorMessage = "StudentId is verplicht")]
         public int StudentId { get; set; }
+        public string StudentNaam { get; set; } = string.Empty;
         [Required(ErrorMessage = "CursusId is verplicht")]
         public int CursusId { get; set; }
+        public string CursusNaam { get; set; } = string.Empty;
         public bool IsWaitingList { get; set; }
     }
 }

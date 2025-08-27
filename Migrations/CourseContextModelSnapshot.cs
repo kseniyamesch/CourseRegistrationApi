@@ -96,7 +96,8 @@ namespace CourseRegistrationApi.Migrations
 
                     b.HasIndex("CursusId");
 
-                    b.HasIndex("StudentId");
+                    b.HasIndex("StudentId", "CursusId")
+                        .IsUnique();
 
                     b.ToTable("Inschrijvingen");
 

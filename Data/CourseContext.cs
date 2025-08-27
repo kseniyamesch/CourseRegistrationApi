@@ -18,6 +18,8 @@ namespace CourseRegistrationApi.Data
         {
             base.OnModelCreating(modelBuilder);
 
+
+
             modelBuilder.Entity<Inschrijving>()
             .HasOne(i => i.Student)
             .WithMany(s => s.Inschrijvingen)
@@ -29,6 +31,10 @@ namespace CourseRegistrationApi.Data
             .WithMany(c => c.Inschrijvingen)
             .HasForeignKey(i => i.CursusId)
             .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<Inschrijving>()
+            .HasIndex(i => new { i.StudentId, i.CursusId })
+            .IsUnique();
 
 
             modelBuilder.Entity<Student>().HasData(

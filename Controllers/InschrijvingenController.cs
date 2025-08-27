@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using CourseRegistrationApi.Data;
 using CourseRegistrationApi.Dtos;
@@ -25,11 +26,16 @@ namespace CourseRegistrationApi.Controllers
         [HttpGet]
         public async Task<ActionResult<IEnumerable<InschrijvingDto>>> GetInschrijvingen()
         {
-            return await _context.Inschrijvingen.Select(i => new InschrijvingDto
+            return await _context.Inschrijvingen
+            .Include(i=>i.Student)
+            .Include(i=>i.Cursus)
+            .Select(i => new InschrijvingDto
             {
                 Id = i.Id,
                 StudentId = i.StudentId,
+                StudentNaam = i.Student.Voornaam + " " + i.Student.Naam,
                 CursusId = i.CursusId,
+                CursusNaam = i.Cursus.Naam,
                 IsWaitingList = i.IsWaitingList
             }).ToListAsync();
         }
